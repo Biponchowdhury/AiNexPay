@@ -31,7 +31,7 @@ export default function App() {
   const connected = wallet.isConnected && wallet.address !== undefined
 
   return (
-    <div className="min-h-dvh pb-28">
+    <div className="min-h-dvh pb-12">
       <Header onDisconnect={wallet.disconnect} />
 
       <main className="mx-auto w-full max-w-xl space-y-4 px-4 pt-6">

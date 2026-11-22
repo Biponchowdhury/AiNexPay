@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: 'DM Sans', sans-serif;
+  background-color: #060a1c;
+  background-image:
+    radial-gradient(60rem 40rem at 10% -10%, rgba(91, 140, 255, 0.14), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, rgba(139, 108, 255, 0.12), transparent 60%);
+  background-attachment: fixed;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(91, 140, 255, 0.4);
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-md;
+  }
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-navy-900/70 px-4 py-3.5 text-base text-white placeholder:text-white/30 outline-none transition focus:border-brand-blue/70 focus:ring-2 focus:ring-brand-blue/20;
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-brand-blue to-brand-violet text-white shadow-lg shadow-brand-blue/20 hover:brightness-110 active:brightness-95;
+  }
+  .btn-secondary {
+    @apply btn border border-white/15 bg-white/[0.06] text-white hover:bg-white/10;
+  }
+  .btn-ghost {
+    @apply btn px-4 text-white/70 hover:bg-white/5 hover:text-white;
+  }
+  .label {
+    @apply text-xs font-medium uppercase tracking-[0.08em] text-white/50;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

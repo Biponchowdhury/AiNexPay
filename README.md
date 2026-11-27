@@ -10,6 +10,7 @@ Built with [Arc Studio](https://studio.arc.io)
 - Send USDC (and EURC when configured) with address and amount checks, fee estimate, review screen and live status
 - Receive with a QR code and copy-address button
 - Transaction history with sent/received, amount, address, hash, date, status and explorer link
+- Dark and Light Mode with a toggle in the top bar. Dark is the default, your choice is remembered, and the page loads in the right theme with no flash
 - Payments are only shown as confirmed after the network returns a successful receipt
 
 ## Tech stack

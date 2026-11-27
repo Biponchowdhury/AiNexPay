@@ -22,27 +22,27 @@ export function SendStatus({ state, symbol, amountRaw, decimals, to, onRecheck, 
 
   const view = {
     'awaiting-wallet': {
-      icon: <Loader2 size={34} className="animate-spin text-brand-blue" />,
+      icon: <Loader2 size={34} className="animate-spin text-accent" />,
       title: 'Confirm in your wallet',
       body: `Open your wallet and approve sending ${amount} to ${shortAddress(to)}. Check the amount and address in the wallet before you approve. Keep this window open.`,
     },
     confirming: {
-      icon: <Loader2 size={34} className="animate-spin text-brand-violet" />,
+      icon: <Loader2 size={34} className="animate-spin text-accent2" />,
       title: 'Waiting for confirmation',
       body: 'Your payment was submitted. It is not complete until Arc confirms it.',
     },
     confirmed: {
-      icon: <CheckCircle2 size={38} className="text-emerald-400" />,
+      icon: <CheckCircle2 size={38} className="text-ok" />,
       title: 'Payment confirmed',
       body: `${amount} was sent to ${shortAddress(to)} and confirmed on Arc.`,
     },
     failed: {
-      icon: <XCircle size={38} className="text-red-400" />,
+      icon: <XCircle size={38} className="text-bad" />,
       title: 'Payment failed',
       body: state.error?.message ?? 'The payment did not go through. No funds were moved.',
     },
     unconfirmed: {
-      icon: <Clock size={36} className="text-amber-300" />,
+      icon: <Clock size={36} className="text-warn" />,
       title: 'Not confirmed yet',
       body: 'Arc has not confirmed this payment yet. It may still go through, so do not send it again. Check again in a moment, or open it in the explorer.',
     },
@@ -53,26 +53,26 @@ export function SendStatus({ state, symbol, amountRaw, decimals, to, onRecheck, 
 
   return (
     <div className="flex flex-col items-center pt-2 text-center" aria-live="polite">
-      <div className="flex h-20 w-20 items-center justify-center rounded-full border border-white/10 bg-white/[0.04]">{view.icon}</div>
+      <div className="flex h-20 w-20 items-center justify-center rounded-full border border-ink/10 bg-ink/[0.04]">{view.icon}</div>
       <h3 className="mt-5 font-display text-xl font-semibold">{view.title}</h3>
-      <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/65">{view.body}</p>
+      <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/65">{view.body}</p>
 
       {state.hash && (
-        <div className="mt-5 w-full rounded-2xl border border-white/10 bg-navy-950/60 px-4 py-3 text-left">
+        <div className="mt-5 w-full rounded-2xl border border-ink/10 bg-inset/60 px-4 py-3 text-left">
           <p className="label">Transaction hash</p>
-          <p className="mt-1 break-all font-mono text-xs text-white/80" title={state.hash}>
+          <p className="mt-1 break-all font-mono text-xs text-ink/80" title={state.hash}>
             {state.hash}
           </p>
           <a
             href={explorerTxUrl(state.hash)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand-blue hover:underline"
+            className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
           >
             View on Arc Explorer <ExternalLink size={14} />
           </a>
           {state.blockNumber !== null && (
-            <p className="mt-2 text-xs text-white/50">Confirmed in block {state.blockNumber.toLocaleString()}</p>
+            <p className="mt-2 text-xs text-fg3">Confirmed in block {state.blockNumber.toLocaleString()}</p>
           )}
         </div>
       )}

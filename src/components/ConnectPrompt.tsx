@@ -12,13 +12,13 @@ const POINTS = [
 export function ConnectPrompt() {
   return (
     <section className="card mt-6 p-7 text-center sm:p-10" aria-label="Connect your wallet">
-      <div className="mx-auto flex w-fit rounded-2xl bg-white/5 p-3">
+      <div className="mx-auto flex w-fit rounded-2xl bg-ink/5 p-3">
         <Logo size={44} />
       </div>
       <h1 className="mt-6 text-balance font-display text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-4xl">
         Simple USDC payments on {ACTIVE_CHAIN.name}
       </h1>
-      <p className="mx-auto mt-3 max-w-sm text-pretty text-white/60">
+      <p className="mx-auto mt-3 max-w-sm text-pretty text-fg2">
         Connect your wallet to see your balance, send payments and follow every transaction.
       </p>
 
@@ -32,15 +32,15 @@ export function ConnectPrompt() {
 
       <ul className="mt-9 grid gap-3 text-left sm:grid-cols-3">
         {POINTS.map(({ icon: Icon, title, text }) => (
-          <li key={title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-            <Icon size={18} className="text-brand-blue" />
+          <li key={title} className="rounded-2xl border border-ink/10 bg-ink/[0.03] p-4">
+            <Icon size={18} className="text-accent" />
             <p className="mt-2 text-sm font-semibold">{title}</p>
-            <p className="mt-0.5 text-xs text-white/55">{text}</p>
+            <p className="mt-0.5 text-xs text-fg2">{text}</p>
           </li>
         ))}
       </ul>
 
-      <p className="mt-6 flex items-center justify-center gap-2 text-xs text-white/45">
+      <p className="mt-6 flex items-center justify-center gap-2 text-xs text-fg3">
         <ShieldCheck size={14} /> AiNexPay never asks for your seed phrase and never holds your keys.
       </p>
     </section>

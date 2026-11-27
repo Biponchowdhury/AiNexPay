@@ -48,7 +48,7 @@ export function HistoryView({ client, address, onBack }: HistoryViewProps) {
             aria-selected={filter === option.id}
             onClick={() => setFilter(option.id)}
             className={`min-h-[40px] rounded-full border px-4 text-sm font-medium transition ${
-              filter === option.id ? 'border-brand-blue/50 bg-brand-blue/15 text-white' : 'border-white/10 text-white/60 hover:text-white'
+              filter === option.id ? 'border-brand-blue/50 bg-brand-blue/15 text-ink' : 'border-ink/10 text-fg2 hover:text-ink'
             }`}
           >
             {option.label}

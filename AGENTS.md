@@ -24,6 +24,12 @@ AiNexPay is a simple payment app on Arc. Users connect an injected wallet, see t
 - `src/lib/history/` explorer API source and RPC log source (automatic fallback)
 - `src/components/` UI
 
+## Theming
+
+- Dark (default) and Light via CSS variables in `src/index.css` on `<html data-theme>`; Tailwind tokens (`ink`, `fg2`, `fg3`, `base`, `panel`, `inset`, `field`, `accent`, `ok`, `warn`, `bad`) in `tailwind.config.js`. Never hardcode `text-white` or `bg-white/..` in components, use the tokens.
+- `src/lib/theme.ts` + `useTheme` own state and the `ainexpay:theme` localStorage key; an inline script in `index.html` applies it before first paint.
+- ConnectKit and Sonner follow the theme in `src/main.tsx`.
+
 ## Arc rules this app follows
 
 - USDC is the native gas token: one pool, shown once from the 6-decimal ERC-20 view. Native sends use the 18-decimal view via `@/onchain-money`.

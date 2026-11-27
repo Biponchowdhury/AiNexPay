@@ -161,17 +161,17 @@ function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, on
     const total = asset.kind === 'native' ? amountCheck.value.add(fee.maxFeeUsdc) : null
     return (
       <div>
-        <button type="button" onClick={() => setStep('form')} className="mb-4 inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-white">
+        <button type="button" onClick={() => setStep('form')} className="mb-4 inline-flex items-center gap-1.5 text-sm text-fg2 hover:text-ink">
           <ArrowLeft size={16} /> Edit
         </button>
         <p className="label">You are sending</p>
         <p className="mt-2 font-display text-4xl font-semibold tracking-[-0.03em] tabular-nums">
-          {formatToken(amountCheck.value.raw, asset.decimals)} <span className="text-xl text-white/60">{asset.symbol}</span>
+          {formatToken(amountCheck.value.raw, asset.decimals)} <span className="text-xl text-fg2">{asset.symbol}</span>
         </p>
 
-        <dl className="mt-6 divide-y divide-white/5 rounded-2xl border border-white/10 bg-navy-950/50 text-sm">
+        <dl className="mt-6 divide-y divide-ink/5 rounded-2xl border border-ink/10 bg-inset/50 text-sm">
           <Row label="To">
-            <span className="break-all font-mono text-xs text-white/90">{recipientCheck.value}</span>
+            <span className="break-all font-mono text-xs text-ink/90">{recipientCheck.value}</span>
           </Row>
           <Row label="Network">{ACTIVE_CHAIN.name}</Row>
           <Row label="Network fee (max)">
@@ -184,8 +184,8 @@ function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, on
           )}
         </dl>
 
-        <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-white/55">
-          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-brand-blue" />
+        <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-fg2">
+          <ShieldCheck size={16} className="mt-0.5 shrink-0 text-accent" />
           Payments on Arc are final and cannot be reversed. Check the address carefully. Your wallet will ask you to confirm.
         </p>
 
@@ -193,7 +193,7 @@ function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, on
           <p
             role="alert"
             className={`mt-4 rounded-2xl border px-4 py-3 text-sm ${
-              state.error.kind === 'rejected' ? 'border-amber-400/30 bg-amber-400/10 text-amber-100' : 'border-red-400/30 bg-red-400/10 text-red-200'
+              state.error.kind === 'rejected' ? 'border-warn/30 bg-warn/10 text-warn' : 'border-bad/30 bg-bad/10 text-bad'
             }`}
           >
             {state.error.message}
@@ -217,7 +217,7 @@ function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, on
       noValidate
     >
       {wrongNetwork && (
-        <div role="alert" className="mb-4 rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4 text-sm text-amber-100">
+        <div role="alert" className="mb-4 rounded-2xl border border-warn/30 bg-warn/10 p-4 text-sm text-warn">
           Your wallet is on the wrong network.{' '}
           <button type="button" onClick={onSwitchNetwork} className="font-semibold underline">
             Switch to {ACTIVE_CHAIN.name}
@@ -226,7 +226,7 @@ function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, on
       )}
 
       {PAYMENT_ASSETS.length > 1 && (
-        <div className="mb-4 grid grid-cols-2 gap-2 rounded-full border border-white/10 bg-navy-950/50 p-1" role="radiogroup" aria-label="Asset">
+        <div className="mb-4 grid grid-cols-2 gap-2 rounded-full border border-ink/10 bg-inset/50 p-1" role="radiogroup" aria-label="Asset">
           {PAYMENT_ASSETS.map((candidate) => (
             <button
               key={candidate.symbol}
@@ -239,7 +239,7 @@ function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, on
                 setTypedAmount('')
               }}
               className={`min-h-[40px] rounded-full text-sm font-semibold transition ${
-                candidate.symbol === symbol ? 'bg-white/10 text-white' : 'text-white/50 hover:text-white'
+                candidate.symbol === symbol ? 'bg-ink/10 text-ink' : 'text-fg3 hover:text-ink'
               }`}
             >
               {candidate.symbol}
@@ -276,11 +276,11 @@ function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, on
             setUseMax(true)
             setTouched((previous) => ({ ...previous, amount: true }))
           }}
-          className="text-xs text-white/55 hover:text-white"
+          className="text-xs text-fg2 hover:text-ink"
         >
           Balance{' '}
-          <span className="tabular-nums text-white/80">{balance ? formatToken(balance.raw, asset.decimals) : '—'}</span> ·{' '}
-          <span className="font-semibold text-brand-blue">Max</span>
+          <span className="tabular-nums text-ink/80">{balance ? formatToken(balance.raw, asset.decimals) : '—'}</span> ·{' '}
+          <span className="font-semibold text-accent">Max</span>
         </button>
       </div>
       <div className="relative mt-2">
@@ -298,17 +298,17 @@ function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, on
           aria-invalid={showAmountError}
           className="field pr-20 font-display text-2xl font-semibold tabular-nums"
         />
-        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-white/60">{asset.symbol}</span>
+        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-fg2">{asset.symbol}</span>
       </div>
       {showAmountError && !amountCheck.ok && <FieldError>{amountCheck.error}</FieldError>}
       {gasShort && <FieldError>{gasShort}</FieldError>}
 
-      <div className="mt-5 rounded-2xl border border-white/10 bg-navy-950/50 px-4 py-3 text-sm">
+      <div className="mt-5 rounded-2xl border border-ink/10 bg-inset/50 px-4 py-3 text-sm">
         <div className="flex items-center justify-between gap-3">
-          <span className="flex items-center gap-1.5 text-white/60">
+          <span className="flex items-center gap-1.5 text-fg2">
             <Info size={14} /> Network fee (max)
           </span>
-          <span className="tabular-nums text-white/90">
+          <span className="tabular-nums text-ink/90">
             {fee
               ? `${formatToken(fee.maxFeeUsdc.raw, fee.maxFeeUsdc.decimals, 2, 6)} USDC`
               : feeQuery.isFetching
@@ -317,7 +317,7 @@ function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, on
           </span>
         </div>
         {feeError && (
-          <p role="alert" className="mt-2 flex items-start gap-1.5 text-red-300">
+          <p role="alert" className="mt-2 flex items-start gap-1.5 text-bad">
             <AlertCircle size={15} className="mt-0.5 shrink-0" />
             {feeError}
           </p>
@@ -328,7 +328,7 @@ function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, on
         Review payment
       </button>
       {recipientCheck.ok && (
-        <p className="mt-3 text-center text-xs text-white/40">Sending to {shortAddress(recipientCheck.value, 8, 6)}</p>
+        <p className="mt-3 text-center text-xs text-fg3">Sending to {shortAddress(recipientCheck.value, 8, 6)}</p>
       )}
     </form>
   )
@@ -337,15 +337,15 @@ function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, on
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-4 px-4 py-3">
-      <dt className="shrink-0 text-white/55">{label}</dt>
-      <dd className="min-w-0 text-right tabular-nums text-white/90">{children}</dd>
+      <dt className="shrink-0 text-fg2">{label}</dt>
+      <dd className="min-w-0 text-right tabular-nums text-ink/90">{children}</dd>
     </div>
   )
 }
 
 function FieldError({ children }: { children: React.ReactNode }) {
   return (
-    <p role="alert" className="mt-2 flex items-start gap-1.5 text-sm text-red-300">
+    <p role="alert" className="mt-2 flex items-start gap-1.5 text-sm text-bad">
       <AlertCircle size={15} className="mt-0.5 shrink-0" />
       {children}
     </p>

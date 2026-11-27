@@ -41,7 +41,7 @@ export function Sheet({ open, title, onClose, children }: SheetProps) {
           <button
             type="button"
             aria-label="Close"
-            className="absolute inset-0 cursor-default bg-navy-950/80 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-base/80 backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div
@@ -50,7 +50,7 @@ export function Sheet({ open, title, onClose, children }: SheetProps) {
             aria-modal="true"
             aria-label={title}
             tabIndex={-1}
-            className="relative z-10 flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-white/10 bg-navy-900 shadow-2xl outline-none sm:rounded-[28px]"
+            className="relative z-10 flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[28px] border border-ink/10 bg-panel shadow-2xl outline-none sm:rounded-[28px]"
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}
@@ -62,7 +62,7 @@ export function Sheet({ open, title, onClose, children }: SheetProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="flex h-10 w-10 items-center justify-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-fg2 transition hover:bg-ink/10 hover:text-ink"
               >
                 <X size={20} />
               </button>

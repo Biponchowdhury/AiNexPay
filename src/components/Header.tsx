@@ -2,6 +2,7 @@ import { ConnectKitButton } from 'connectkit'
 import { LogOut, Wallet } from 'lucide-react'
 import { ACTIVE_CHAIN, IS_MAINNET } from '@config/arcMainnet'
 import { shortAddress } from '@/lib/format'
+import { ThemeToggle } from './ThemeToggle'
 
 export function Logo({ size = 28 }: { size?: number }) {
   return (
@@ -24,19 +25,21 @@ interface HeaderProps {
 
 export function Header({ onDisconnect }: HeaderProps) {
   return (
-    <header className="mx-auto flex w-full max-w-xl items-center justify-between gap-3 px-4 pt-5 sm:pt-8">
-      <div className="flex items-center gap-2.5">
+    <header className="mx-auto flex w-full max-w-xl items-center justify-between gap-2 px-4 pt-5 sm:pt-8">
+      <div className="flex min-w-0 items-center gap-2.5">
         <Logo />
-        <span className="font-display text-lg font-semibold tracking-tight">AiNexPay</span>
+        <span className="font-display text-lg font-semibold tracking-tight max-[399px]:hidden">AiNexPay</span>
         <span
-          className="ml-1 hidden items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white/70 sm:inline-flex"
+          className="ml-1 hidden items-center gap-1.5 rounded-full border border-ink/10 bg-ink/5 px-2.5 py-1 text-xs text-ink/70 sm:inline-flex"
           title={ACTIVE_CHAIN.name}
         >
-          <span className={`h-1.5 w-1.5 rounded-full ${IS_MAINNET ? 'bg-emerald-400' : 'bg-amber-400'}`} />
+          <span className={`h-1.5 w-1.5 rounded-full ${IS_MAINNET ? 'bg-ok' : 'bg-warn'}`} />
           {ACTIVE_CHAIN.name}
         </span>
       </div>
 
+      <div className="flex items-center gap-1.5">
+      <ThemeToggle />
       <ConnectKitButton.Custom>
         {({ isConnected, isConnecting, show, address }) =>
           isConnected && address ? (
@@ -47,7 +50,7 @@ export function Header({ onDisconnect }: HeaderProps) {
                 className="btn-secondary min-h-[44px] px-4 font-mono text-[13px]"
                 title={address}
               >
-                <Wallet size={16} className="text-brand-blue" />
+                <Wallet size={16} className="text-accent" />
                 {shortAddress(address)}
               </button>
               <button
@@ -55,7 +58,7 @@ export function Header({ onDisconnect }: HeaderProps) {
                 onClick={onDisconnect}
                 aria-label="Disconnect wallet"
                 title="Disconnect"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-white/60 transition hover:bg-white/10 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 text-fg2 transition hover:bg-ink/10 hover:text-ink"
               >
                 <LogOut size={17} />
               </button>
@@ -67,6 +70,7 @@ export function Header({ onDisconnect }: HeaderProps) {
           )
         }
       </ConnectKitButton.Custom>
+      </div>
     </header>
   )
 }

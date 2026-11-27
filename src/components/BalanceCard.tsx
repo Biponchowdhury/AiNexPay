@@ -39,20 +39,20 @@ export function BalanceCard({ address, balances, loading, failed, refreshing, li
           <p className="label">Your balance</p>
           <div className="mt-3 flex items-end gap-2">
             {loading ? (
-              <span className="h-12 w-44 animate-pulse rounded-xl bg-white/10" aria-label="Loading balance" />
+              <span className="h-12 w-44 animate-pulse rounded-xl bg-ink/10" aria-label="Loading balance" />
             ) : failed || usdc === undefined ? (
-              <span className="font-display text-3xl font-semibold text-white/50">Unavailable</span>
+              <span className="font-display text-3xl font-semibold text-fg3">Unavailable</span>
             ) : (
               <span className="font-display text-5xl font-semibold leading-none tracking-[-0.03em] tabular-nums">
                 {formatToken(usdc, 6)}
               </span>
             )}
-            <span className="mb-1 inline-flex items-center gap-1.5 text-base font-medium text-white/70">
+            <span className="mb-1 inline-flex items-center gap-1.5 text-base font-medium text-ink/70">
               <TokenUSDC variant="branded" size={20} /> USDC
             </span>
           </div>
           {others.map((asset) => (
-            <p key={asset.symbol} className="mt-2 text-sm text-white/60 tabular-nums">
+            <p key={asset.symbol} className="mt-2 text-sm text-fg2 tabular-nums">
               {balances?.[asset.symbol] !== undefined ? formatToken(balances[asset.symbol], asset.decimals) : '—'} {asset.symbol}
             </p>
           ))}
@@ -62,35 +62,35 @@ export function BalanceCard({ address, balances, loading, failed, refreshing, li
           onClick={onRefresh}
           aria-label="Refresh balance"
           title="Refresh"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-white/50 transition hover:bg-white/10 hover:text-white"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-fg3 transition hover:bg-ink/10 hover:text-ink"
         >
           <RefreshCw size={17} className={refreshing ? 'animate-spin' : ''} />
         </button>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/50">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[13px] text-white/70" title={address}>
+      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg3">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[13px] text-ink/70" title={address}>
           {shortAddress(address, 8, 6)}
           <button
             type="button"
             onClick={() => void copy(address)}
             aria-label="Copy wallet address"
-            className="flex h-7 w-7 items-center justify-center rounded-full transition hover:bg-white/10"
+            className="flex h-7 w-7 items-center justify-center rounded-full transition hover:bg-ink/10"
           >
-            {copied ? <Check size={14} className="text-emerald-300" /> : <Copy size={14} />}
+            {copied ? <Check size={14} className="text-ok" /> : <Copy size={14} />}
           </button>
           <a
             href={explorerAddressUrl(address)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View address on Arc Explorer"
-            className="flex h-7 w-7 items-center justify-center rounded-full transition hover:bg-white/10"
+            className="flex h-7 w-7 items-center justify-center rounded-full transition hover:bg-ink/10"
           >
             <ExternalLink size={14} />
           </a>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className={`h-1.5 w-1.5 rounded-full ${live === 'live' ? 'bg-emerald-400' : 'bg-amber-400'}`} />
+          <span className={`h-1.5 w-1.5 rounded-full ${live === 'live' ? 'bg-ok' : 'bg-warn'}`} />
           {LIVE_LABEL[live]} on {ACTIVE_CHAIN.name}
         </span>
       </div>

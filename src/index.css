@@ -2,52 +2,100 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Theme tokens. Values are "R G B" triplets so Tailwind can apply opacity (bg-ink/10).
+ * Dark is the default; src/lib/theme.ts sets data-theme on <html> (and index.html does it
+ * before first paint so there is no flash).
+ */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: 255 255 255;
+  --fg2-alpha: 0.62;
+  --fg3-alpha: 0.46;
+  --base: 6 10 28;
+  --panel: 10 16 48;
+  --inset: 6 10 28;
+  --field: 10 16 48;
+  --accent: 91 140 255;
+  --accent2: 139 108 255;
+  --ok: 110 231 183;
+  --warn: 252 211 77;
+  --bad: 252 165 165;
+  --page-bg: #060a1c;
+  --glow-a: rgba(91, 140, 255, 0.14);
+  --glow-b: rgba(139, 108, 255, 0.12);
+  --card-shadow: none;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ink: 15 23 61;
+  --fg2-alpha: 0.72;
+  --fg3-alpha: 0.62;
+  --base: 255 255 255;
+  --panel: 255 255 255;
+  --inset: 242 245 251;
+  --field: 248 250 253;
+  --accent: 37 99 235;
+  --accent2: 109 40 217;
+  --ok: 4 120 87;
+  --warn: 180 83 9;
+  --bad: 185 28 28;
+  --page-bg: #ffffff;
+  --glow-a: rgba(91, 140, 255, 0.12);
+  --glow-b: rgba(139, 108, 255, 0.07);
+  --card-shadow: 0 1px 2px rgba(15, 23, 61, 0.05), 0 10px 28px -14px rgba(15, 23, 61, 0.18);
+}
+
 * {
   box-sizing: border-box;
 }
 
 html {
-  color-scheme: dark;
+  background-color: var(--page-bg);
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
   font-family: 'DM Sans', sans-serif;
-  background-color: #060a1c;
+  background-color: var(--page-bg);
   background-image:
-    radial-gradient(60rem 40rem at 10% -10%, rgba(91, 140, 255, 0.14), transparent 60%),
-    radial-gradient(50rem 36rem at 100% 0%, rgba(139, 108, 255, 0.12), transparent 60%);
+    radial-gradient(60rem 40rem at 10% -10%, var(--glow-a), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, var(--glow-b), transparent 60%);
   background-attachment: fixed;
-  color: #ffffff;
+  color: rgb(var(--ink));
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: rgba(91, 140, 255, 0.4);
+  background: rgba(91, 140, 255, 0.35);
 }
 
 @layer components {
   .card {
-    @apply rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-md;
+    @apply rounded-3xl border border-ink/10 bg-ink/[0.04] backdrop-blur-md;
+    box-shadow: var(--card-shadow);
   }
   .field {
-    @apply w-full rounded-2xl border border-white/10 bg-navy-900/70 px-4 py-3.5 text-base text-white placeholder:text-white/30 outline-none transition focus:border-brand-blue/70 focus:ring-2 focus:ring-brand-blue/20;
+    @apply w-full rounded-2xl border border-ink/20 bg-field/70 px-4 py-3.5 text-base text-ink placeholder:text-fg3 outline-none transition focus:border-brand-blue/70 focus:ring-2 focus:ring-brand-blue/20;
   }
   .btn {
     @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/60 disabled:cursor-not-allowed disabled:opacity-50;
   }
+  /* White text on the blue-violet gradient is readable in both themes. */
   .btn-primary {
-    @apply btn bg-gradient-to-r from-brand-blue to-brand-violet text-white shadow-lg shadow-brand-blue/20 hover:brightness-110 active:brightness-95;
+    @apply btn bg-gradient-to-r from-[#3A66E6] to-[#7048E8] text-white shadow-lg shadow-brand-blue/20 hover:brightness-110 active:brightness-95;
   }
   .btn-secondary {
-    @apply btn border border-white/15 bg-white/[0.06] text-white hover:bg-white/10;
+    @apply btn border border-ink/20 bg-ink/[0.06] text-ink hover:bg-ink/10;
   }
   .btn-ghost {
-    @apply btn px-4 text-white/70 hover:bg-white/5 hover:text-white;
+    @apply btn px-4 text-ink/70 hover:bg-ink/5 hover:text-ink;
   }
   .label {
-    @apply text-xs font-medium uppercase tracking-[0.08em] text-white/50;
+    @apply text-xs font-medium uppercase tracking-[0.08em] text-fg2;
   }
 }
 

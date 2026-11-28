@@ -21,6 +21,8 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
  * from payer to recipient. Forced native transfers or unsolicited ERC-20 transfers
  * cannot be prevented and any such balances cannot be recovered by this contract.
  * This is not a proxy; future helper versions can be registered in ContractConfig.
+ * @custom:upgrade-strategy Not upgradeable: this is a plain contract, not a proxy. A new version is a
+ * new deployment, registered in ContractConfig so clients can find it.
  */
 contract AiNexPay is Ownable2Step, Pausable, ReentrancyGuard {
     using SafeERC20 for IERC20;

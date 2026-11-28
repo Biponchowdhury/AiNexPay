@@ -41,4 +41,5 @@ export const CONTRACT_CONFIG_ABI = parseAbi([
   'event ContractRemoved(bytes32 indexed key, address previous)',
   'error ZeroAddress()',
   'error ContractNotFound(bytes32 key)',
+  'error RenounceDisabled()',
 ])

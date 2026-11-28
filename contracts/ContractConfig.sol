@@ -10,6 +10,8 @@ import {EnumerableSet} from "@openzeppelin/contracts/utils/structs/EnumerableSet
  * @notice Owner-managed, enumerable registry of AiNexPay project addresses.
  * @dev Clients can resolve replacement contracts through this registry; this is not a proxy.
  * EOAs and the zero key are allowed. Ownership transfers require acceptance by the new owner.
+ * @custom:upgrade-strategy Not upgradeable: this is a plain contract, not a proxy. Registry entries
+ * only change which addresses clients discover; they never alter code that is already deployed.
  */
 contract ContractConfig is Ownable2Step {
     using EnumerableSet for EnumerableSet.Bytes32Set;
@@ -46,6 +48,15 @@ contract ContractConfig is Ownable2Step {
     /// @dev Ownable rejects a zero initial owner with OwnableInvalidOwner.
     /// @param initialOwner The nonzero address granted ownership.
     constructor(address initialOwner) Ownable(initialOwner) {}
+
+    /// @notice Ownership renunciation is disabled so the registry can never be left without an owner.
+    error RenounceDisabled();
+
+    /// @notice Always reverts. Hand the registry to a new owner with the two-step transfer instead.
+    /// @dev Renouncing would permanently freeze setContract and removeContract.
+    function renounceOwnership() public view override onlyOwner {
+        revert RenounceDisabled();
+    }
 
     /// @notice Creates or updates an entry; an unchanged address is a no-op.
     /// @dev Only the owner may call. Addresses need not have deployed code.

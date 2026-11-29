@@ -11,6 +11,7 @@ Built with [Arc Studio](https://studio.arc.io)
 - Receive with a QR code and copy-address button
 - Transaction history with sent/received, amount, address, hash, date, status and explorer link
 - Dark and Light Mode with a toggle in the top bar. Dark is the default, your choice is remembered, and the page loads in the right theme with no flash
+- Payment assistant: ask in plain English ("Send 5 USDC to 0x…", "What is my balance?", "Show my last 5 payments"). It prepares payments and answers questions, but never sends anything itself: every payment still goes through the Send review and your wallet confirmation. It runs entirely in the browser, with no AI service and no API key
 - Payments are only shown as confirmed after the network returns a successful receipt
 
 ## Tech stack

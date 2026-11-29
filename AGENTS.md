@@ -24,6 +24,12 @@ AiNexPay is a simple payment app on Arc. Users connect an injected wallet, see t
 - `src/lib/history/` explorer API source and RPC log source (automatic fallback)
 - `src/components/` UI
 
+## Payment assistant
+
+- `src/lib/assistant.ts` is a deterministic, rule-based command parser (not an LLM, no network calls, no keys). `respond()` is pure and unit-tested in `tests/assistant.test.ts`.
+- It only ever produces a `SendDraft` that prefills `SendSheet`; it must never call the wallet or submit transactions. Keep it that way.
+- UI: `src/components/AssistantSheet.tsx`, entry card in `src/App.tsx`.
+
 ## Theming
 
 - Dark (default) and Light via CSS variables in `src/index.css` on `<html data-theme>`; Tailwind tokens (`ink`, `fg2`, `fg3`, `base`, `panel`, `inset`, `field`, `accent`, `ok`, `warn`, `bad`) in `tailwind.config.js`. Never hardcode `text-white` or `bg-white/..` in components, use the tokens.

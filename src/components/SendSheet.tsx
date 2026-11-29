@@ -9,6 +9,7 @@ import { Amount } from '@/onchain-money'
 import type { BalanceMap } from '@/hooks/useBalances'
 import { estimateFee, type FeeEstimate, type FeeInput } from '@/hooks/useFeeEstimate'
 import { useSendPayment } from '@/hooks/useSendPayment'
+import type { SendDraft } from '@/lib/assistant'
 import { formatToken, shortAddress } from '@/lib/format'
 import { validateAmount, validateRecipient } from '@/lib/validation'
 import { SendStatus } from './SendStatus'
@@ -23,11 +24,13 @@ interface SendSheetProps {
   client: PublicClient | undefined
   balances: BalanceMap | undefined
   wrongNetwork: boolean
+  /** Optional prefill from the payment assistant. The user still reviews and confirms everything. */
+  draft?: SendDraft | null
   onSwitchNetwork: () => void
   onClose: () => void
 }
 
-export function SendSheet({ open, address, client, balances, wrongNetwork, onSwitchNetwork, onClose }: SendSheetProps) {
+export function SendSheet({ open, address, client, balances, wrongNetwork, draft, onSwitchNetwork, onClose }: SendSheetProps) {
   return (
     <Sheet open={open} title="Send payment" onClose={onClose}>
       {address && (
@@ -36,6 +39,7 @@ export function SendSheet({ open, address, client, balances, wrongNetwork, onSwi
           client={client}
           balances={balances}
           wrongNetwork={wrongNetwork}
+          draft={draft}
           onSwitchNetwork={onSwitchNetwork}
           onClose={onClose}
         />
@@ -48,13 +52,14 @@ interface SendFormProps extends Omit<SendSheetProps, 'open' | 'address'> {
   address: Address
 }
 
-function SendForm({ address, client, balances, wrongNetwork, onSwitchNetwork, onClose }: SendFormProps) {
-  const [symbol, setSymbol] = useState(PAYMENT_ASSETS[0].symbol)
-  const [recipient, setRecipient] = useState('')
-  const [typedAmount, setTypedAmount] = useState('')
-  const [useMax, setUseMax] = useState(false)
+function SendForm({ address, client, balances, wrongNetwork, draft, onSwitchNetwork, onClose }: SendFormProps) {
+  const draftAsset = draft ? PAYMENT_ASSETS.find((candidate) => candidate.symbol === draft.symbol) : undefined
+  const [symbol, setSymbol] = useState(draftAsset?.symbol ?? PAYMENT_ASSETS[0].symbol)
+  const [recipient, setRecipient] = useState(draftAsset && draft ? draft.recipient : '')
+  const [typedAmount, setTypedAmount] = useState(draftAsset && draft?.amount ? draft.amount : '')
+  const [useMax, setUseMax] = useState(Boolean(draftAsset && draft?.max))
   const [step, setStep] = useState<'form' | 'review'>('form')
-  const [touched, setTouched] = useState({ recipient: false, amount: false })
+  const [touched, setTouched] = useState({ recipient: Boolean(draftAsset), amount: Boolean(draftAsset) })
   const { state, submit, recheck, reset } = useSendPayment()
   // The submitted payment is frozen here so the status screen never changes when balances do.
   const [submitted, setSubmitted] = useState<{ to: Address; raw: bigint; decimals: number; symbol: string } | null>(null)
